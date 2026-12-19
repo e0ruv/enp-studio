@@ -344,8 +344,8 @@
         g.tracks[id].fader.connect(a);
         this.analysers[id] = a;
       }
-      if (g.tracks.fx1) { const a = ctx.createAnalyser(); a.fftSize = 1024; g.revReturn.connect(a); this.analysers.fx1 = a; }
-      if (g.tracks.fx2) { const a = ctx.createAnalyser(); a.fftSize = 1024; g.dlyReturn.connect(a); this.analysers.fx2 = a; }
+      { const a = ctx.createAnalyser(); a.fftSize = 1024; g.revReturn.connect(a); this.analysers.fx1 = a; }
+      { const a = ctx.createAnalyser(); a.fftSize = 1024; g.dlyReturn.connect(a); this.analysers.fx2 = a; }
       if (g.vocalChain) {
         const pin = ctx.createAnalyser(); pin.fftSize = 1024; g.vocalChain.input.connect(pin); this.analysers.vocalIn = pin;
         const pout = ctx.createAnalyser(); pout.fftSize = 1024; g.vocalChain.output.connect(pout); this.analysers.vocalOut = pout;
