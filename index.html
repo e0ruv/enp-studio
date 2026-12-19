@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ENP STUDIO">
+<meta name="description" content="ENP STUDIO — 브라우저에서 바로 되는 웹 보컬 DAW. AI 튠 · 피치 편집 · MIRA VOCAL AI 믹스 · 위 화음 · WAV 내보내기.">
+<title>ENP STUDIO · 웹 보컬 DAW</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><defs><linearGradient id="bgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee8c4"/><stop offset="1" stop-color="#2a7bff"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#bgm)"/><path d="M9 10.5h11M9 16h8M9 21.5h11" stroke="#05211d" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="16" r="2.2" fill="#05211d"/></svg>
+      </span>
+      <span class="brand-name">ENP <b>STUDIO</b></span>
+    </div>
+    <div class="transport" role="group" aria-label="트랜스포트">
+      <button id="stopBtn" class="tb-btn" title="정지" aria-label="정지">
+        <svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+      </button>
+      <button id="playBtn" class="tb-btn play" title="재생 / 일시정지" aria-label="재생/일시정지">
+        <svg viewBox="0 0 24 24" width="16" height="16" class="ic-play"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" class="ic-pause"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></svg>
+      </button>
+      <span class="timecode" id="timecode" aria-label="타임코드">00:00.00</span>
+    </div>
+    <div class="meta-fields">
+      <label class="field">BPM <input id="bpmInput" type="number" min="40" max="220" step="1" value="100" inputmode="numeric"></label>
+      <label class="field key-field">키 <select id="keySelect" aria-label="키 선택"></select></label>
+    </div>
+    <div class="actions">
+      <button id="tuneBtn" class="act-btn">AI 튠</button>
+      <button id="mixerBtn" class="act-btn warm">보컬 AI 믹스</button>
+      <button id="harmonyBtn" class="act-btn">+ AI 화음(위 3도)</button>
+      <button id="demoBtn" class="act-btn">데모 곡 불러오기</button>
+      <button id="exportBtn" class="act-btn primary">WAV 내보내기</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <section class="card">
+        <h3 class="card-title">세션 · 파일</h3>
+        <div class="file-row">
+          <button id="mrPickBtn" class="side-btn">MR 올리기</button>
+          <button id="vocalPickBtn" class="side-btn">보컬 올리기</button>
+        </div>
+        <div class="file-row">
+          <button id="recBtn" class="side-btn rec"><span class="rec-dot"></span><span id="recLabel">마이크 녹음</span></button>
+          <button id="demoBtn2" class="side-btn">데모 곡</button>
+        </div>
+        <p class="file-status" id="fileStatus">아직 불러온 파일이 없어요 · 데모 곡으로 바로 테스트</p>
+        <input type="file" id="mrFile" accept="audio/*" hidden>
+        <input type="file" id="vocalFile" accept="audio/*" hidden>
+      </section>
+
+      <section class="card warm-card">
+        <div class="warm-top"><span class="mira-dot"></span><span>MIRA VOCAL AI</span></div>
+        <p class="card-desc">3초 소리 분석으로 6밴드 EQ · 컴프 · 새츄레이션을 자동 세팅</p>
+        <button id="mixerOpenBtn" class="side-btn warm">보컬 AI 믹스 열기</button>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">피치 · 화음</h3>
+        <div class="file-row">
+          <button id="pitchOpenBtn" class="side-btn">피치 편집기</button>
+          <button id="tuneBtn2" class="side-btn">AI 튠</button>
+        </div>
+        <div class="file-row">
+          <button id="undoBtn" class="side-btn">되돌리기</button>
+          <button id="harmonyBtn2" class="side-btn">+ 위 화음</button>
+        </div>
+        <p class="card-desc small" id="sessionInfo">MR · 보컬을 불러오면 자동으로 음정을 분석해요.</p>
+      </section>
+
+      <section class="card tip-card">
+        <p class="card-desc small">💡 아이폰은 측면 무음 스위치가 켜져 있으면 소리가 나지 않아요. 벨소리 모드로! · WAV는 44.1kHz 스테레오로 저장돼요.</p>
+      </section>
+    </aside>
+
+    <main class="studio" id="studio">
+      <div class="ruler-row">
+        <div class="ruler-strip">트랙</div>
+        <div class="ruler-lane"><canvas id="rulerCanvas"></canvas></div>
+      </div>
+      <div id="tracks" class="tracks"></div>
+      <div id="playhead" class="playhead" aria-hidden="true"></div>
+      <div id="emptyHint" class="empty-hint">
+        <div class="empty-card">
+          <div class="empty-ic">🎙</div>
+          <div class="empty-title">데모 곡을 불러와 바로 시작해 보세요</div>
+          <div class="empty-sub">MR · 보컬을 올리거나 마이크로 녹음해도 돼요.<br>음정을 자동 분석해 피치 편집기와 AI 튠이 열려요.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================= 피치 편집기 ======================= -->
+<section id="pitchView" class="overlay pitch-view" hidden>
+  <div class="pitch-head">
+    <button id="pitchCloseBtn" class="ghost-btn">‹ 스튜디오</button>
+    <div class="pitch-title">피치 편집기 <span class="dim">· 메인 보컬</span></div>
+    <span id="pitchBadge" class="badge red">튠 전</span>
+    <span id="pitchDrawState" class="badge cyan" hidden>그리는 중</span>
+    <div class="pitch-tools">
+      <button id="pitchDrawBtn" class="act-btn">✎ 그리기</button>
+      <button id="pitchTuneBtn" class="act-btn">AI 튠</button>
+      <button id="pitchUndoBtn" class="act-btn">되돌리기</button>
+    </div>
+  </div>
+  <div class="pitch-legend">
+    <span class="lg blue"><i></i>파란 박스 = 키에 맞는 음</span>
+    <span class="lg red"><i></i>빨간 음 = 키에서 벗어난 음</span>
+    <span class="lg yellow"><i></i>노란 박스 = 직접 고정/예외 음</span>
+    <span class="lg dim" id="pitchInfo">—</span>
+  </div>
+  <div class="pitch-canvas-wrap" id="pitchWrap">
+    <canvas id="pitchCanvas"></canvas>
+    <div class="pitch-playhead" id="pitchPlayhead"></div>
+    <div class="pitch-empty" id="pitchEmpty">보컬 트랙을 불러오면 여기에 음정 곡선과 노트 박스가 보여요</div>
+  </div>
+  <div class="pitch-foot">
+    <span id="pitchKeyInfo" class="dim"></span>
+    <span class="dim hide-mobile">· 노트를 두 번 누르면 그 음만 원래대로 · Ctrl+Z 되돌리기 · 스페이스 재생/일시정지</span>
+  </div>
+</section>
+
+<!-- ======================= AI 튠 모달 ======================= -->
+<div id="tuneModal" class="overlay modal" hidden>
+  <div class="tune-box" role="dialog" aria-modal="true" aria-label="AI 튠">
+    <div class="tune-head">
+      <span class="tune-pill">AI 튠</span>
+      <button id="tuneCloseX" class="x-btn" aria-label="닫기">✕</button>
+    </div>
+    <div class="tune-body" id="tuneBody"></div>
+    <div class="tune-foot" id="tuneFoot"></div>
+  </div>
+</div>
+
+<!-- ======================= MIRA VOCAL AI 믹스 ======================= -->
+<section id="mixerView" class="overlay mix-view" hidden>
+  <div class="mira-window" role="dialog" aria-modal="true" aria-label="MIRA VOCAL AI">
+    <div class="mira-titlebar">
+      <div class="mira-brand">
+        <span class="mira-logo" aria-hidden="true">✦</span>
+        <div>
+          <div class="mira-name">MIRA VOCAL AI <i>)))</i></div>
+          <div class="mira-sub">VOCAL MIX · 6밴드 EQ · 컴프 · 새츄레이션</div>
+        </div>
+      </div>
+      <div class="mira-winbtns">
+        <button id="mixerCloseBtn" class="mira-x" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="mira-body">
+      <div class="mira-left">
+        <div class="dial-wrap">
+          <canvas id="dialCanvas"></canvas>
+          <div class="dial-center">
+            <div id="dialPct">ANALYZE</div>
+            <div id="dialSub">3초 분석</div>
+          </div>
+          <button id="dialBtn" class="dial-btn" aria-label="3초 소리 분석"></button>
+        </div>
+        <div class="mira-meters">
+          <div class="meter-row"><span>IN</span><div class="seg-meter" id="meterIn"></div><span id="meterInDb">-∞</span></div>
+          <div class="meter-row"><span>OUT</span><div class="seg-meter" id="meterOut"></div><span id="meterOutDb">-∞</span></div>
+        </div>
+        <button id="resetMixBtn" class="mira-reset">초기화</button>
+      </div>
+      <div class="mira-right">
+        <div class="mira-eq">
+          <div class="mira-eq-cap"><span>VOCAL AI · EQ</span><span>6 BAND</span></div>
+          <canvas id="eqCanvas"></canvas>
+          <div class="band-chips" id="bandChips"></div>
+        </div>
+        <div class="mira-modules">
+          <div class="module" data-mod="deess">
+            <span class="module-name">DE-ESS</span>
+            <button class="tg" id="deessToggle" aria-label="DE-ESS 켜기/끄기"></button>
+            <div class="knob-slot" id="knobDeess"></div>
+          </div>
+          <div class="module" data-mod="comp">
+            <span class="module-name">COMP</span>
+            <button class="tg" id="compToggle" aria-label="COMP 켜기/끄기"></button>
+            <div class="knob-slot" id="knobComp"></div>
+          </div>
+          <div class="module" data-mod="sat">
+            <span class="module-name">SAT / OUT</span>
+            <button class="tg" id="satToggle" aria-label="SAT 켜기/끄기"></button>
+            <div class="knob-slot" id="knobSatMod"></div>
+          </div>
+        </div>
+        <div class="mira-desc" id="mixDesc">보컬 소리를 3초 분석해 6밴드 EQ · 디에서 · 컴프 · 새츄레이션을 자동으로 맞춰요. 스타일을 고르면 그 장르의 질감으로 한 번에 세팅됩니다.</div>
+      </div>
+    </div>
+    <div class="mira-bottom">
+      <div class="mira-presets">
+        <span class="cap">스타일</span>
+        <div id="presets"></div>
+      </div>
+      <div class="mira-knobs" id="miraKnobs"></div>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<div id="busy" class="busy" hidden><div class="busy-card"><span class="spinner"></span><span id="busyText">분석 중…</span></div></div>
+
+<script src="js/dsp.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pitch.js"></script>
+<script src="js/mixer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

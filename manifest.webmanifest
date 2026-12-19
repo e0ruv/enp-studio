@@ -1,0 +1,19 @@
+{
+  "name": "ENP STUDIO · 웹 보컬 DAW",
+  "short_name": "ENP STUDIO",
+  "description": "브라우저에서 바로 되는 웹 보컬 DAW — AI 튠, 피치 편집, MIRA VOCAL AI 믹스, 위 3도 화음, WAV 내보내기.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1115",
+  "theme_color": "#0d1419",
+  "orientation": "any",
+  "lang": "ko",
+  "categories": ["music", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
